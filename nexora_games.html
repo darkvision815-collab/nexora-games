@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA GAMES | Enter Worlds Beyond Reality</title>
+    <meta name="description" content="NEXORA GAMES - A premier gaming studio creating high-quality animated action, adventure, racing, and fantasy games.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#05050A',
+                        darker: '#020205',
+                        neonBlue: '#00F3FF',
+                        neonPurple: '#BC13FE',
+                        surface: 'rgba(255, 255, 255, 0.03)',
+                        surfaceHover: 'rgba(255, 255, 255, 0.08)'
+                    },
+                    fontFamily: {
+                        heading: ['Orbitron', 'sans-serif'],
+                        body: ['Rajdhani', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=2070&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Futuristic Styles */
+        :root {
+            --neon-blue: #00F3FF;
+            --neon-purple: #BC13FE;
+        }
+
+        body {
+            background-color: theme('colors.darker');
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020205; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon-blue); }
+
+        /* Typography Glows */
+        .glow-text-blue { text-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.5); }
+        .glow-text-purple { text-shadow: 0 0 10px rgba(188, 19, 254, 0.7), 0 0 20px rgba(188, 19, 254, 0.5); }
+
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(5, 5, 10, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* Neon Buttons */
+        .btn-neon {
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.75rem 2rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--neon-blue);
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            text-transform: uppercase;
+            overflow: hidden;
+            transition: 0.3s ease-in-out;
+            z-index: 1;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .btn-neon::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--neon-blue);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .btn-neon:hover {
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+        }
+
+        .btn-neon:hover::before { transform: scaleX(1); }
+
+        .btn-neon-purple {
+            color: var(--neon-purple);
+            border-color: var(--neon-purple);
+        }
+        .btn-neon-purple::before { background: var(--neon-purple); }
+        .btn-neon-purple:hover { box-shadow: 0 0 20px rgba(188, 19, 254, 0.6); color: #fff;}
+
+        /* Card Hover Effects */
+        .game-card-wrapper { position: relative; }
+        .game-card-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-blue), transparent, var(--neon-purple));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 0.5rem;
+        }
+        .game-card-wrapper:hover::after { opacity: 1; }
+        .game-card-wrapper:hover .glass-card { transform: translateY(-5px); background: rgba(255,255,255,0.05); }
+
+        /* Character Card Reveal */
+        .char-details {
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .char-card:hover .char-details { transform: translateY(0); }
+        .char-card:hover .char-img { transform: scale(1.1); }
+        .char-img { transition: transform 0.6s ease; }
+
+        /* Scroll Reveal Animation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Loader */
+        #loader {
+            position: fixed; inset: 0; background: theme('colors.darker'); z-index: 9999;
+            display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 60px; height: 60px;
+            border: 3px solid rgba(0, 243, 255, 0.1);
+            border-top-color: var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Canvas Background */
+        #hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+        .hero-content { position: relative; z-index: 10; }
+
+        /* Cinematic Gradients */
+        .cinematic-overlay {
+            background: linear-gradient(to bottom, rgba(2,2,5,0.3) 0%, rgba(2,2,5,0.9) 100%);
+        }
+        .vignette {
+            box-shadow: inset 0 0 150px rgba(0,0,0,0.9);
+        }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-neonBlue selection:text-black">
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="flex flex-col items-center gap-4">
+            <div class="spinner"></div>
+            <div class="font-heading text-neonBlue tracking-[0.3em] uppercase text-sm glow-text-blue">Initializing Core</div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <nav class="fixed w-full top-0 z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-heading text-2xl font-black tracking-widest text-white flex items-center gap-2 group">
+                        <i class="fa-solid fa-gamepad text-neonBlue group-hover:animate-pulse"></i>
+                        <span>NEXORA<span class="text-neonBlue">.</span></span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-neonBlue px-3 py-2 rounded-md text-sm font-medium uppercase tracking-wider transition-colors duration-300">Home</a>
+                        <a href="#games" class="hover:text-neonBlue px-3 py-2 rounded-md text-sm font-medium uppercase tracking-wider transition-colors duration-300">Games</a>
+                        <a href="#trailers" class="hover:text-neonBlue px-3 py-2 rounded-md text-sm font-medium uppercase tracking-wider transition-colors duration-300">Trailers</a>
+                        <a href="#characters" class="hover:text-neonBlue px-3 py-2 rounded-md text-sm font-medium uppercase tracking-wider transition-colors duration-300">Characters</a>
+                        <a href="#news" class="hover:text-neonBlue px-3 py-2 rounded-md text-sm font-medium uppercase tracking-wider transition-colors duration-300">News</a>
+                        <a href="#community" class="hover:text-neonBlue px-3 py-2 rounded-md text-sm font-medium uppercase tracking-wider transition-colors duration-300">Community</a>
+                    </div>
+                </div>
+                
+                <!-- Play Now Button -->
+                <div class="hidden md:block">
+                    <a href="#games" class="btn-neon text-sm">Play Now</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-surface focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-darker/95 backdrop-blur-xl border-b border-white/5 absolute w-full" id="mobile-menu">
+            <div class="px-2 pt-2 pb-6 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-4 rounded-md text-base font-medium hover:bg-surface hover:text-neonBlue border-b border-white/5 uppercase">Home</a>
+                <a href="#games" class="block px-3 py-4 rounded-md text-base font-medium hover:bg-surface hover:text-neonBlue border-b border-white/5 uppercase">Games</a>
+                <a href="#trailers" class="block px-3 py-4 rounded-md text-base font-medium hover:bg-surface hover:text-neonBlue border-b border-white/5 uppercase">Trailers</a>
+                <a href="#characters" class="block px-3 py-4 rounded-md text-base font-medium hover:bg-surface hover:text-neonBlue border-b border-white/5 uppercase">Characters</a>
+                <a href="#news" class="block px-3 py-4 rounded-md text-base font-medium hover:bg-surface hover:text-neonBlue border-b border-white/5 uppercase">News</a>
+                <a href="#support" class="block px-3 py-4 rounded-md text-base font-medium hover:bg-surface hover:text-neonBlue uppercase">Support</a>
+                <div class="pt-4 px-3">
+                    <a href="#games" class="btn-neon w-full text-center">Play Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden bg-dark">
+        <!-- Parallax Background Image -->
+        <div class="absolute inset-0 bg-hero-pattern bg-cover bg-center bg-no-repeat opacity-40 scale-105" id="hero-bg" style="transform: translateZ(0);"></div>
+        
+        <!-- Overlays -->
+        <div class="absolute inset-0 cinematic-overlay vignette"></div>
+        
+        <!-- Canvas for Particles -->
+        <canvas id="hero-canvas"></canvas>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto hero-content">
+            <h2 class="text-neonBlue font-heading tracking-[0.5em] uppercase text-sm md:text-base mb-4 animate-pulse">Welcome to the Next Generation</h2>
+            <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 leading-tight drop-shadow-2xl">
+                Enter Worlds <br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonBlue to-neonPurple glow-text-blue">Beyond Reality</span>
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                Experience cinematic stories, intense battles, and unforgettable adventures created for the most demanding gamers across the multiverse.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#games" class="btn-neon text-lg w-full sm:w-auto">Explore Games</a>
+                <a href="#trailers" class="flex items-center gap-3 text-white hover:text-neonPurple transition-colors duration-300 font-heading uppercase tracking-widest text-sm group">
+                    <div class="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center group-hover:border-neonPurple group-hover:bg-neonPurple/20 transition-all">
+                        <i class="fa-solid fa-play ml-1"></i>
+                    </div>
+                    Watch Trailer
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-bounce cursor-pointer">
+            <span class="text-xs uppercase tracking-widest font-heading">Scroll</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Featured Games Section -->
+    <section id="games" class="py-24 bg-dark relative border-t border-white/5">
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-neonBlue to-transparent opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold uppercase tracking-wider mb-4"><span class="text-neonBlue">Featured</span> Titles</h2>
+                <div class="w-24 h-1 bg-neonPurple mx-auto rounded-full mb-4 box-shadow-glow"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Immerse yourself in our award-winning library of groundbreaking experiences.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Game 1 -->
+                <div class="game-card-wrapper rounded-xl reveal" style="transition-delay: 100ms;">
+                    <div class="glass-card rounded-xl overflow-hidden h-full flex flex-col relative group">
+                        <div class="h-64 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=2070&auto=format&fit=crop" alt="Shadow Protocol" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <span class="absolute top-4 right-4 z-20 bg-black/80 backdrop-blur text-xs font-bold px-3 py-1 rounded border border-white/10 uppercase text-neonBlue">Cyberpunk RPG</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="font-heading text-2xl font-bold mb-2 text-white group-hover:text-neonBlue transition-colors">Shadow Protocol</h3>
+                            <div class="flex gap-3 text-gray-500 mb-4 text-lg">
+                                <i class="fa-brands fa-windows hover:text-white transition-colors cursor-help" title="PC"></i>
+                                <i class="fa-brands fa-playstation hover:text-white transition-colors cursor-help" title="PlayStation"></i>
+                                <i class="fa-brands fa-xbox hover:text-white transition-colors cursor-help" title="Xbox"></i>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-6 flex-grow">Infiltrate the megacorps in a dystopian future where your augmentations define your survival.</p>
+                            <div class="flex gap-2">
+                                <a href="#" class="bg-white/10 hover:bg-neonBlue hover:text-black text-white text-xs font-bold uppercase tracking-wider py-2 px-4 rounded transition-all flex-grow text-center">View</a>
+                                <button class="bg-white/10 hover:bg-white/20 text-white py-2 px-3 rounded transition-all"><i class="fa-solid fa-video"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 2 -->
+                <div class="game-card-wrapper rounded-xl reveal" style="transition-delay: 200ms;">
+                    <div class="glass-card rounded-xl overflow-hidden h-full flex flex-col relative group">
+                        <div class="h-64 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=2070&auto=format&fit=crop" alt="Velocity X" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <span class="absolute top-4 right-4 z-20 bg-black/80 backdrop-blur text-xs font-bold px-3 py-1 rounded border border-white/10 uppercase text-neonPurple">Anti-Grav Racing</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="font-heading text-2xl font-bold mb-2 text-white group-hover:text-neonPurple transition-colors">Velocity X</h3>
+                            <div class="flex gap-3 text-gray-500 mb-4 text-lg">
+                                <i class="fa-brands fa-windows hover:text-white transition-colors cursor-help"></i>
+                                <i class="fa-brands fa-playstation hover:text-white transition-colors cursor-help"></i>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-6 flex-grow">Defy gravity at Mach 3. Master neon-lit tracks in the ultimate futuristic racing league.</p>
+                            <div class="flex gap-2">
+                                <a href="#" class="bg-white/10 hover:bg-neonPurple hover:text-white text-white text-xs font-bold uppercase tracking-wider py-2 px-4 rounded transition-all flex-grow text-center">View</a>
+                                <button class="bg-white/10 hover:bg-white/20 text-white py-2 px-3 rounded transition-all"><i class="fa-solid fa-video"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 3 -->
+                <div class="game-card-wrapper rounded-xl reveal" style="transition-delay: 300ms;">
+                    <div class="glass-card rounded-xl overflow-hidden h-full flex flex-col relative group">
+                        <div class="h-64 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2069&auto=format&fit=crop" alt="Realm of Titans" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <span class="absolute top-4 right-4 z-20 bg-black/80 backdrop-blur text-xs font-bold px-3 py-1 rounded border border-white/10 uppercase text-[#FBBF24]">Dark Fantasy MMO</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="font-heading text-2xl font-bold mb-2 text-white group-hover:text-[#FBBF24] transition-colors">Realm of Titans</h3>
+                            <div class="flex gap-3 text-gray-500 mb-4 text-lg">
+                                <i class="fa-brands fa-windows hover:text-white transition-colors cursor-help"></i>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-6 flex-grow">Forge alliances and battle colossal gods in an ever-expanding, brutal dark fantasy world.</p>
+                            <div class="flex gap-2">
+                                <a href="#" class="bg-white/10 hover:bg-[#FBBF24] hover:text-black text-white text-xs font-bold uppercase tracking-wider py-2 px-4 rounded transition-all flex-grow text-center">View</a>
+                                <button class="bg-white/10 hover:bg-white/20 text-white py-2 px-3 rounded transition-all"><i class="fa-solid fa-video"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 4 -->
+                <div class="game-card-wrapper rounded-xl reveal" style="transition-delay: 400ms;">
+                    <div class="glass-card rounded-xl overflow-hidden h-full flex flex-col relative group">
+                        <div class="h-64 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1614294149010-950b698f72c0?q=80&w=2070&auto=format&fit=crop" alt="Last Horizon" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <span class="absolute top-4 right-4 z-20 bg-black/80 backdrop-blur text-xs font-bold px-3 py-1 rounded border border-white/10 uppercase text-emerald-400">Sci-Fi Survival</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="font-heading text-2xl font-bold mb-2 text-white group-hover:text-emerald-400 transition-colors">Last Horizon</h3>
+                            <div class="flex gap-3 text-gray-500 mb-4 text-lg">
+                                <i class="fa-brands fa-windows hover:text-white transition-colors cursor-help"></i>
+                                <i class="fa-brands fa-xbox hover:text-white transition-colors cursor-help"></i>
+                                <i class="fa-solid fa-mobile-screen hover:text-white transition-colors cursor-help"></i>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-6 flex-grow">Stranded on a hostile alien planet. Scavenge, build, and survive the unknown.</p>
+                            <div class="flex gap-2">
+                                <a href="#" class="bg-white/10 hover:bg-emerald-400 hover:text-black text-white text-xs font-bold uppercase tracking-wider py-2 px-4 rounded transition-all flex-grow text-center">View</a>
+                                <button class="bg-white/10 hover:bg-white/20 text-white py-2 px-3 rounded transition-all"><i class="fa-solid fa-video"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Trailer Section -->
+    <section id="trailers" class="py-24 bg-darker relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="font-heading text-3xl md:text-5xl font-bold uppercase tracking-wider mb-2">Cinematic <span class="text-neonPurple">Premiere</span></h2>
+                    <p class="text-gray-400">Experience the world of Shadow Protocol before launch.</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <a href="#" class="text-white hover:text-neonBlue transition-colors font-heading uppercase text-sm flex items-center gap-2">
+                        View All Trailers <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Video Player Mockup -->
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden group border border-white/10 shadow-[0_0_50px_rgba(188,19,254,0.15)] reveal">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop" alt="Trailer Thumbnail" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 filter brightness-75">
+                
+                <!-- Play Button Center -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <button class="w-24 h-24 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-neonPurple/40 hover:scale-110 hover:border-neonPurple transition-all duration-300 group/btn">
+                        <i class="fa-solid fa-play text-3xl ml-2 group-hover/btn:text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]"></i>
+                    </button>
+                </div>
+
+                <!-- Info Overlay Bottom -->
+                <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10 bg-gradient-to-t from-black via-black/80 to-transparent">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div>
+                            <span class="inline-block bg-neonPurple text-white text-xs font-bold px-3 py-1 rounded mb-3 tracking-widest uppercase">Official Trailer</span>
+                            <h3 class="font-heading text-3xl md:text-4xl font-bold text-white mb-2">Shadow Protocol: The Awakening</h3>
+                            <p class="text-gray-300 text-sm md:text-base flex items-center gap-4">
+                                <span><i class="fa-regular fa-calendar text-neonPurple mr-2"></i> Oct 24, 2026</span>
+                                <span><i class="fa-solid fa-eye text-neonPurple mr-2"></i> 2.4M Views</span>
+                            </p>
+                        </div>
+                        <button class="btn-neon-purple text-sm shrink-0">Watch Full Trailer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters" class="py-24 bg-dark relative border-y border-white/5 overflow-hidden">
+        <!-- Background elements -->
+        <div class="absolute top-1/4 left-0 w-96 h-96 bg-neonBlue/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-0 w-96 h-96 bg-neonPurple/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold uppercase tracking-wider mb-4">Meet The <span class="text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]">Legends</span></h2>
+                <div class="w-24 h-1 bg-white/20 mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Discover the heroes, villains, and anti-heroes that drive our narratives.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Character 1 -->
+                <div class="char-card relative rounded-xl overflow-hidden aspect-[3/4] cursor-pointer group border border-white/10 reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1542157585-ef20bbcce178?q=80&w=1974&auto=format&fit=crop" alt="Kaelen" class="char-img absolute inset-0 w-full h-full object-cover filter contrast-125 saturate-50 group-hover:saturate-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    
+                    <!-- Default Info -->
+                    <div class="absolute bottom-6 left-6 right-6 transition-opacity duration-300 group-hover:opacity-0">
+                        <h3 class="font-heading text-3xl font-bold text-white mb-1">Kaelen</h3>
+                        <p class="text-neonBlue uppercase tracking-widest text-xs font-bold">Cyber-Assassin</p>
+                    </div>
+
+                    <!-- Hover Details -->
+                    <div class="char-details absolute inset-0 bg-black/90 p-8 flex flex-col justify-end border-b-4 border-neonBlue">
+                        <h3 class="font-heading text-3xl font-bold text-white mb-1">Kaelen</h3>
+                        <p class="text-neonBlue uppercase tracking-widest text-xs font-bold mb-4">Cyber-Assassin</p>
+                        
+                        <div class="mb-4">
+                            <span class="text-gray-500 text-xs uppercase block mb-1">Special Ability</span>
+                            <span class="text-white text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-bolt text-neonBlue"></i> Chrono-Dash</span>
+                        </div>
+                        
+                        <p class="text-gray-400 text-sm leading-relaxed border-t border-white/10 pt-4">A former corporate enforcer turned rogue. Kaelen utilizes modified chronal tech to manipulate local time, moving faster than the eye can see.</p>
+                    </div>
+                </div>
+
+                <!-- Character 2 -->
+                <div class="char-card relative rounded-xl overflow-hidden aspect-[3/4] cursor-pointer group border border-white/10 reveal" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1618331835717-801e976710b2?q=80&w=1935&auto=format&fit=crop" alt="Vex" class="char-img absolute inset-0 w-full h-full object-cover filter contrast-125 saturate-50 group-hover:saturate-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    
+                    <!-- Default Info -->
+                    <div class="absolute bottom-6 left-6 right-6 transition-opacity duration-300 group-hover:opacity-0">
+                        <h3 class="font-heading text-3xl font-bold text-white mb-1">Vex</h3>
+                        <p class="text-neonPurple uppercase tracking-widest text-xs font-bold">Void Mage</p>
+                    </div>
+
+                    <!-- Hover Details -->
+                    <div class="char-details absolute inset-0 bg-black/90 p-8 flex flex-col justify-end border-b-4 border-neonPurple">
+                        <h3 class="font-heading text-3xl font-bold text-white mb-1">Vex</h3>
+                        <p class="text-neonPurple uppercase tracking-widest text-xs font-bold mb-4">Void Mage</p>
+                        
+                        <div class="mb-4">
+                            <span class="text-gray-500 text-xs uppercase block mb-1">Special Ability</span>
+                            <span class="text-white text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-meteor text-neonPurple"></i> Singularity</span>
+                        </div>
+                        
+                        <p class="text-gray-400 text-sm leading-relaxed border-t border-white/10 pt-4">Tapping into the dark matter of the Realm, Vex manipulates gravity and space to crush enemies or traverse impossible distances instantly.</p>
+                    </div>
+                </div>
+
+                <!-- Character 3 -->
+                <div class="char-card relative rounded-xl overflow-hidden aspect-[3/4] cursor-pointer group border border-white/10 reveal" style="transition-delay: 300ms;">
+                    <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=1957&auto=format&fit=crop" alt="Jax" class="char-img absolute inset-0 w-full h-full object-cover filter contrast-125 saturate-50 group-hover:saturate-100 object-top">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    
+                    <!-- Default Info -->
+                    <div class="absolute bottom-6 left-6 right-6 transition-opacity duration-300 group-hover:opacity-0">
+                        <h3 class="font-heading text-3xl font-bold text-white mb-1">Rook</h3>
+                        <p class="text-emerald-400 uppercase tracking-widest text-xs font-bold">Heavy Demolitions</p>
+                    </div>
+
+                    <!-- Hover Details -->
+                    <div class="char-details absolute inset-0 bg-black/90 p-8 flex flex-col justify-end border-b-4 border-emerald-400">
+                        <h3 class="font-heading text-3xl font-bold text-white mb-1">Rook</h3>
+                        <p class="text-emerald-400 uppercase tracking-widest text-xs font-bold mb-4">Heavy Demolitions</p>
+                        
+                        <div class="mb-4">
+                            <span class="text-gray-500 text-xs uppercase block mb-1">Special Ability</span>
+                            <span class="text-white text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-bomb text-emerald-400"></i> Orbital Strike</span>
+                        </div>
+                        
+                        <p class="text-gray-400 text-sm leading-relaxed border-t border-white/10 pt-4">A walking tank. Rook carries enough firepower to level a city block. Slow, but virtually unstoppable in frontline combat.</p>
+                    </div>
+                </div>
+
+                <!-- Character 4 -->
+                <div class="char-card relative rounded-xl overflow-hidden aspect-[3/4] cursor-pointer group border border-white/10 reveal" style="transition-delay: 400ms;">
+                    <img src="https://images.unsplash.com/photo-1610419289295-5dbcb03d24e5?q=80&w=1931&auto=format&fit=crop" alt="Aria" class="char-img absolute inset-0 w-full h-full object-cover filter contrast-125 saturate-50 group-hover:saturate-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                    
+                    <!-- Default Info -->
+                    <div class="absolute bottom-6 left-6 right-6 transition-opacity duration-300 group-hover:opacity-0">
+                        <h3 class="font-heading text-3xl font-bold text-white mb-1">Aria</h3>
+                        <p class="text-[#FBBF24] uppercase tracking-widest text-xs font-bold">A.I. Support</p>
+                    </div>
+
+                    <!-- Hover Details -->
+                    <div class="char-details absolute inset-0 bg-black/90 p-8 flex flex-col justify-end border-b-4 border-[#FBBF24]">
+                        <h3 class="font-heading text-3xl font-bold text-white mb-1">Aria</h3>
+                        <p class="text-[#FBBF24] uppercase tracking-widest text-xs font-bold mb-4">A.I. Support</p>
+                        
+                        <div class="mb-4">
+                            <span class="text-gray-500 text-xs uppercase block mb-1">Special Ability</span>
+                            <span class="text-white text-sm font-semibold flex items-center gap-2"><i class="fa-solid fa-shield-halved text-[#FBBF24]"></i> Nano-Barrier</span>
+                        </div>
+                        
+                        <p class="text-gray-400 text-sm leading-relaxed border-t border-white/10 pt-4">A rogue synthetic intelligence occupying a custom chassis. Aria heals allies, hacks enemy networks, and projects impenetrable energy shields.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Play Section -->
+    <section class="py-24 bg-darker relative border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-5xl font-bold uppercase tracking-wider mb-4">Why Play <span class="text-neonBlue">NEXORA</span> Games?</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">We push the boundaries of technology and storytelling to deliver experiences you won't find anywhere else.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass-card p-8 rounded-xl text-center group hover:-translate-y-2 transition-transform duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 mx-auto bg-neonBlue/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-neonBlue/20 transition-colors border border-neonBlue/30 group-hover:border-neonBlue group-hover:shadow-[0_0_15px_rgba(0,243,255,0.5)]">
+                        <i class="fa-solid fa-film text-2xl text-neonBlue"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Cinematic Storytelling</h3>
+                    <p class="text-gray-400 text-sm">Branching narratives, motion-captured performances, and plots that keep you on the edge of your seat.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-8 rounded-xl text-center group hover:-translate-y-2 transition-transform duration-300 reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 mx-auto bg-neonPurple/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-neonPurple/20 transition-colors border border-neonPurple/30 group-hover:border-neonPurple group-hover:shadow-[0_0_15px_rgba(188,19,254,0.5)]">
+                        <i class="fa-solid fa-vr-cardboard text-2xl text-neonPurple"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Next-Level Graphics</h3>
+                    <p class="text-gray-400 text-sm">Utilizing Unreal Engine 5 to deliver photorealistic environments and breathtaking visual effects.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-8 rounded-xl text-center group hover:-translate-y-2 transition-transform duration-300 reveal" style="transition-delay: 300ms;">
+                    <div class="w-16 h-16 mx-auto bg-emerald-400/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-emerald-400/20 transition-colors border border-emerald-400/30 group-hover:border-emerald-400 group-hover:shadow-[0_0_15px_rgba(52,211,153,0.5)]">
+                        <i class="fa-solid fa-users text-2xl text-emerald-400"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Multiplayer Battles</h3>
+                    <p class="text-gray-400 text-sm">Compete globally with robust netcode, balanced matchmaking, and intense competitive modes.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card p-8 rounded-xl text-center group hover:-translate-y-2 transition-transform duration-300 reveal" style="transition-delay: 400ms;">
+                    <div class="w-16 h-16 mx-auto bg-[#FBBF24]/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#FBBF24]/20 transition-colors border border-[#FBBF24]/30 group-hover:border-[#FBBF24] group-hover:shadow-[0_0_15px_rgba(251,191,36,0.5)]">
+                        <i class="fa-solid fa-globe text-2xl text-[#FBBF24]"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Open World Exploration</h3>
+                    <p class="text-gray-400 text-sm">Vast, seamless worlds filled with secrets, dynamic weather, and emergent gameplay encounters.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-card p-8 rounded-xl text-center group hover:-translate-y-2 transition-transform duration-300 reveal" style="transition-delay: 500ms;">
+                    <div class="w-16 h-16 mx-auto bg-red-500/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-red-500/20 transition-colors border border-red-500/30 group-hover:border-red-500 group-hover:shadow-[0_0_15px_rgba(239,68,68,0.5)]">
+                        <i class="fa-solid fa-gamepad text-2xl text-red-500"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Cross-Platform Play</h3>
+                    <p class="text-gray-400 text-sm">Play with your friends seamlessly across PC, consoles, and mobile devices without barriers.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-card p-8 rounded-xl text-center group hover:-translate-y-2 transition-transform duration-300 reveal" style="transition-delay: 600ms;">
+                    <div class="w-16 h-16 mx-auto bg-blue-500/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors border border-blue-500/30 group-hover:border-blue-500 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                        <i class="fa-solid fa-rocket text-2xl text-blue-500"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Regular Updates</h3>
+                    <p class="text-gray-400 text-sm">Continuous support with free content drops, seasonal events, and community-driven features.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Updates Section -->
+    <section id="news" class="py-24 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold uppercase tracking-wider mb-2">Comms <span class="text-neonBlue">Link</span></h2>
+                    <p class="text-gray-400">Latest intel from the studio and community.</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <a href="#" class="btn-neon text-xs">View Archives</a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="glass-card rounded-xl overflow-hidden group reveal" style="transition-delay: 100ms;">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop" alt="News Image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute top-4 left-4 bg-neonPurple text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Patch Notes</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-gray-500 mb-2 font-bold uppercase tracking-widest">Oct 12, 2026</div>
+                        <h3 class="font-heading text-xl font-bold text-white mb-3 group-hover:text-neonPurple transition-colors">Shadow Protocol Update v2.4: The Neon Syndicate</h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-3">Major balancing changes to cyber-implants, new dynamic weather systems in District 4, and the introduction of a new faction.</p>
+                        <a href="#" class="text-neonPurple text-sm font-bold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-2">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="glass-card rounded-xl overflow-hidden group reveal" style="transition-delay: 200ms;">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071&auto=format&fit=crop" alt="News Image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute top-4 left-4 bg-neonBlue text-black text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Tournament</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-gray-500 mb-2 font-bold uppercase tracking-widest">Oct 10, 2026</div>
+                        <h3 class="font-heading text-xl font-bold text-white mb-3 group-hover:text-neonBlue transition-colors">Velocity X World Championship 2026 Finals</h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-3">Tune in this weekend to see the top 16 racers battle it out on the zero-g orbital tracks for a $500,000 prize pool.</p>
+                        <a href="#" class="text-neonBlue text-sm font-bold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-2">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="glass-card rounded-xl overflow-hidden group reveal" style="transition-delay: 300ms;">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1551103782-8ab07afd45c1?q=80&w=2070&auto=format&fit=crop" alt="News Image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 filter hue-rotate-180">
+                        <div class="absolute top-4 left-4 bg-[#FBBF24] text-black text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Announcement</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-gray-500 mb-2 font-bold uppercase tracking-widest">Oct 05, 2026</div>
+                        <h3 class="font-heading text-xl font-bold text-white mb-3 group-hover:text-[#FBBF24] transition-colors">Teaser: Project 'Nebula' Revealed</h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-3">Get a first glimpse at our mysterious upcoming title. A genre-defying experience set in the outer rim of the galaxy.</p>
+                        <a href="#" class="text-[#FBBF24] text-sm font-bold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-2">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community & Social Section -->
+    <section id="community" class="py-24 bg-darker relative border-y border-white/5 overflow-hidden">
+        <!-- Abstract shape -->
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] border border-white/5 rounded-[100%] rotate-45 pointer-events-none opacity-20"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 reveal">
+            <i class="fa-brands fa-discord text-6xl text-[#5865F2] mb-6 drop-shadow-[0_0_15px_rgba(88,101,242,0.5)] animate-bounce"></i>
+            <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4 uppercase tracking-wider">Join The <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonBlue to-[#5865F2]">Network</span></h2>
+            <p class="text-gray-300 text-lg mb-10 font-light">Connect with millions of players worldwide. Share strategies, find teammates, participate in exclusive giveaways, and directly chat with our developers.</p>
+            
+            <a href="#" class="inline-flex items-center gap-3 bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold py-4 px-8 rounded-lg uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(88,101,242,0.4)] hover:shadow-[0_0_30px_rgba(88,101,242,0.6)] hover:-translate-y-1">
+                <i class="fa-brands fa-discord text-xl"></i> Join Official Discord Server
+            </a>
+
+            <div class="mt-16 flex justify-center gap-6 md:gap-10">
+                <a href="#" class="text-gray-500 hover:text-red-500 transition-colors transform hover:scale-125 duration-300"><i class="fa-brands fa-youtube text-3xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-[#9146FF] transition-colors transform hover:scale-125 duration-300"><i class="fa-brands fa-twitch text-3xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors transform hover:scale-125 duration-300"><i class="fa-brands fa-x-twitter text-3xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-pink-500 transition-colors transform hover:scale-125 duration-300"><i class="fa-brands fa-instagram text-3xl"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="py-24 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- FAQ -->
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <h2 class="font-heading text-3xl font-bold uppercase tracking-wider mb-8 border-l-4 border-neonBlue pl-4">Support Center</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- FAQ Item 1 -->
+                        <div class="glass-card rounded-lg border border-white/5 overflow-hidden">
+                            <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center text-white hover:text-neonBlue focus:outline-none transition-colors font-bold tracking-wide">
+                                <span>How do I report a bug in Shadow Protocol?</span>
+                                <i class="fa-solid fa-plus text-neonBlue transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 bg-black/20">
+                                <p class="p-6 text-gray-400 text-sm border-t border-white/5">You can report bugs directly through the in-game menu under Settings > Support, or use the contact form on this page selecting "Bug Report" as the category.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="glass-card rounded-lg border border-white/5 overflow-hidden">
+                            <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center text-white hover:text-neonBlue focus:outline-none transition-colors font-bold tracking-wide">
+                                <span>Are cross-saves supported between PC and Console?</span>
+                                <i class="fa-solid fa-plus text-neonBlue transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 bg-black/20">
+                                <p class="p-6 text-gray-400 text-sm border-t border-white/5">Yes, by linking your NEXORA account to your platform specific accounts (Steam, PSN, Xbox Live), your progression carries over seamlessly.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div class="glass-card rounded-lg border border-white/5 overflow-hidden">
+                            <button class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center text-white hover:text-neonBlue focus:outline-none transition-colors font-bold tracking-wide">
+                                <span>I'm having trouble purchasing premium currency.</span>
+                                <i class="fa-solid fa-plus text-neonBlue transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 bg-black/20">
+                                <p class="p-6 text-gray-400 text-sm border-t border-white/5">Please ensure your payment method is valid. If the issue persists, contact billing support using the form below and provide your Account ID.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="glass-card p-8 rounded-xl border border-white/10 relative overflow-hidden reveal" style="transition-delay: 300ms;">
+                    <!-- Decor -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-neonPurple/10 rounded-bl-full pointer-events-none"></div>
+                    
+                    <h3 class="font-heading text-2xl font-bold mb-6 text-white uppercase tracking-wider">Transmit Signal</h3>
+                    
+                    <form class="space-y-4 relative z-10" onsubmit="event.preventDefault(); alert('Message transmitted to NEXORA servers.');">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest text-gray-500 mb-1">Callsign (Name)</label>
+                                <input type="text" class="w-full bg-black/50 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-neonBlue transition-colors font-body" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest text-gray-500 mb-1">Comms Link (Email)</label>
+                                <input type="email" class="w-full bg-black/50 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-neonBlue transition-colors font-body" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-1">Category</label>
+                            <select class="w-full bg-black/50 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-neonBlue transition-colors appearance-none cursor-pointer font-body">
+                                <option>General Inquiry</option>
+                                <option>Bug Report</option>
+                                <option>Account Issue</option>
+                                <option>Billing Support</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-500 mb-1">Transmission (Message)</label>
+                            <textarea rows="4" class="w-full bg-black/50 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-neonBlue transition-colors resize-none font-body" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-neon w-full">Initialize Transfer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker pt-16 border-t border-white/10 relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-neonBlue via-neonPurple to-neonBlue"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <a href="#" class="font-heading text-3xl font-black tracking-widest text-white flex items-center gap-2 mb-6">
+                        <i class="fa-solid fa-gamepad text-neonBlue"></i>
+                        <span>NEXORA<span class="text-neonBlue">.</span></span>
+                    </a>
+                    <p class="text-gray-500 text-sm mb-6 leading-relaxed">Built for Players Who Want More. Pushing the boundaries of interactive entertainment.</p>
+                    <!-- Ratings Placeholder -->
+                    <div class="flex gap-2">
+                        <div class="w-10 h-10 border border-white/20 flex items-center justify-center text-white font-bold text-xs">M</div>
+                        <div class="w-10 h-10 border border-white/20 flex items-center justify-center text-white font-bold text-xs">PEGI</div>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-heading text-white font-bold uppercase tracking-wider mb-6">Studios</h4>
+                    <ul class="space-y-3 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-neonBlue transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-neonBlue transition-colors">Careers (We're Hiring!)</a></li>
+                        <li><a href="#" class="hover:text-neonBlue transition-colors">Press Kit</a></li>
+                        <li><a href="#" class="hover:text-neonBlue transition-colors">Investors</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-heading text-white font-bold uppercase tracking-wider mb-6">Legal</h4>
+                    <ul class="space-y-3 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-neonBlue transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-neonBlue transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-neonBlue transition-colors">EULA</a></li>
+                        <li><a href="#" class="hover:text-neonBlue transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-heading text-white font-bold uppercase tracking-wider mb-6">Stay Updated</h4>
+                    <p class="text-gray-500 text-sm mb-4">Subscribe to receive intel on beta tests, updates, and studio news.</p>
+                    <form class="flex" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" placeholder="Enter Email" class="bg-black/50 border border-white/10 border-r-0 rounded-l px-4 py-2 text-white focus:outline-none focus:border-neonBlue w-full text-sm font-body">
+                        <button type="submit" class="bg-neonBlue text-black font-bold px-4 py-2 rounded-r hover:bg-white transition-colors"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-xs text-center md:text-left">
+                    &copy; 2026 NEXORA GAMES LLC. All rights reserved. "Shadow Protocol", "Velocity X", and all associated logos are trademarks of NEXORA GAMES.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-600 hover:text-white transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-white transition-colors"><i class="fa-brands fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // --- Loading Screen ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    // Trigger first scroll reveal manually
+                    reveal();
+                }, 500);
+            }, 800); // Fake loading time
+        });
+
+        // --- Mobile Menu Toggle ---
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close mobile menu on link click
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // --- Sticky Navbar background change on scroll ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.style.background = 'rgba(2, 2, 5, 0.9)';
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.style.background = 'rgba(5, 5, 10, 0.7)';
+            }
+        });
+
+        // --- Scroll Reveal Animation ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        // --- FAQ Accordion ---
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Close others
+                faqBtns.forEach(otherBtn => {
+                    if (otherBtn !== this) {
+                        otherBtn.classList.remove('text-neonBlue');
+                        otherBtn.nextElementSibling.style.maxHeight = null;
+                        otherBtn.querySelector('i').classList.remove('rotate-45');
+                    }
+                });
+
+                // Toggle current
+                this.classList.toggle('text-neonBlue');
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.classList.remove('rotate-45');
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.classList.add('rotate-45');
+                }
+            });
+        });
+
+        // --- Hero Parallax Effect ---
+        const heroBg = document.getElementById('hero-bg');
+        window.addEventListener('scroll', () => {
+            let scrollPosition = window.pageYOffset;
+            if (scrollPosition < window.innerHeight) {
+                heroBg.style.transform = `translateY(${scrollPosition * 0.4}px) translateZ(0) scale(1.05)`;
+            }
+        });
+
+        // --- Custom Canvas Particle System for Hero ---
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        // Resize canvas
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        // Particle Class
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+                this.baseColor = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                // Add glow to particle
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.shadowBlur = 0; // reset
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        // Initialize particle array
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 15000;
+            // Limit particles for performance
+            if(numberOfParticles > 100) numberOfParticles = 100;
+            
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 0.5;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 1) - 0.5;
+                let directionY = (Math.random() * 1) - 0.5;
+                // Mix of neon blue and purple colors
+                let color = Math.random() > 0.5 ? '#00F3FF' : '#BC13FE';
+                color = color + (Math.floor(Math.random() * 50) + 50).toString(16); // Add opacity
+                
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        // Connect particles with lines
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                    + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    if (distance < (canvas.width / 10) * (canvas.height / 10)) {
+                        opacityValue = 1 - (distance / 20000);
+                        ctx.strokeStyle = `rgba(0, 243, 255, ${opacityValue * 0.2})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Animation Loop
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        // Setup on load
+        resizeCanvas();
+        initParticles();
+        animateParticles();
+
+    </script>
+</body>
+</html>
